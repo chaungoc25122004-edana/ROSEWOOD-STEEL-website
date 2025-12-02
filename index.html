@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosewood & Steel - Precision Rhythm. Maximum Impact.</title>
+    
+    <!-- Charter Fonts --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+/* --------------------------------------------------
+   1. FOUNDATION & LAYOUT
+-------------------------------------------------- */
+:root {
+    /* Foundational Palette */
+    --color-white: #FFFBF5;
+    --color-navy: #0A2342;
+    --color-offblack: #1A1A1A;
+    /* Contextual Accents */
+    --color-gold: #D29F51;
+    --color-burgundy: #800020;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* JS Note: For smooth scrolling between sections */
+}
+
+body {
+    background-color: var(--color-white); 
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-offblack);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 100px 0;
+}
+
+/* Typography Base */
+h1, h2, h3, h4 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--color-navy);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.5rem; text-align: center; }
+a {
+    text-decoration: none;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Flex Utilities */
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-center { display: flex; justify-content: center; align-items: center; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+/* --------------------------------------------------
+   2. HYBRID VISUAL SYSTEM (CSS Strategy)
+-------------------------------------------------- */
+
+/* Base Button Style (Applies to all) */
+.btn {
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* --- ZONE OF TRUST: Navy & Gold --- */
+.zone-trust .btn-primary { background-color: var(--color-navy); color: var(--color-white); }
+.zone-trust .btn-primary:hover { background-color: var(--color-gold); color: var(--color-navy); }
+.zone-trust .btn-secondary { background-color: transparent; border-color: var(--color-gold); color: var(--color-gold); }
+.zone-trust .btn-secondary:hover { background-color: var(--color-gold); color: var(--color-navy); }
+.zone-trust a { color: var(--color-navy); }
+.zone-trust a:hover { color: var(--color-gold); }
+
+/* Form Focus State */
+.zone-trust input[type="text"]:focus,
+.zone-trust textarea:focus {
+    border-color: var(--color-gold); /* Gold highlight on form focus */
+    outline: none;
+}
+
+/* --- ZONE OF ENERGY: Navy & Burgundy --- */
+.zone-energy { background-color: var(--color-white); }
+.zone-energy h2 { color: var(--color-navy); }
+.zone-energy .btn-primary { background-color: var(--color-burgundy); color: var(--color-white); }
+.zone-energy .btn-primary:hover { background-color: #66001a; } /* Slightly darker burgundy on hover */
+.zone-energy .btn-secondary { background-color: transparent; border-color: var(--color-burgundy); color: var(--color-burgundy); }
+.zone-energy .btn-secondary:hover { background-color: var(--color-burgundy); color: var(--color-white); }
+.zone-energy a { color: var(--color-burgundy); }
+.zone-energy a:hover { color: var(--color-navy); }
+
+/* --- Media Card Interaction --- */
+.media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.media-card { position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); cursor: pointer; }
+.media-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.media-card h3 { 
+    font-size: 1.2rem; 
+    margin: 0; 
+    padding: 15px; 
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-navy); 
+}
+/* YouTube-like overlay */
+.media-card .overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(128, 0, 32, 0.75); /* Semi-transparent Burgundy */
+    display: flex; justify-content: center; align-items: center;
+    font-size: 3rem; color: var(--color-white);
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.media-card:hover .overlay { opacity: 1; }
+
+/* --- Calendar Mock-up (Energy) --- */
+.calendar-mockup {
+    background-color: #f7f7f7;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 20px;
+}
+.calendar-grid div {
+    padding: 8px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 4px;
+}
+.day-name { color: var(--color-navy); font-size: 0.8rem; }
+.show-day { 
+    background-color: var(--color-burgundy); 
+    color: var(--color-white); 
+    cursor: pointer;
+}
+.show-detail-card {
+    background-color: var(--color-white);
+    border-left: 5px solid var(--color-burgundy);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+
+/* --------------------------------------------------
+   3. SECTION STYLING (A/B Testing - Trust/Energy)
+-------------------------------------------------- */
+
+/* HEADER (Trust) - MODIFIED FOR PDF MOCKUP */
+header {
+    width: 100%;
+    background-color: var(--color-white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    z-index: 100; 
+    padding: 25px 0 5px 0; 
+    text-align: center;
+}
+.logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 2.5rem; color: var(--color-navy); }
+.social-header-links a { 
+    color: var(--color-navy); 
+    font-size: 1.8rem;
+    margin: 0 10px;
+}
+
+/* NAVIGATION STRIP (New Element per PDF) */
+.nav-strip {
+    background-color: var(--color-white);
+    padding: 10px 0;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.05);
+}
+.nav-links-strip {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+.nav-links-strip li {
+    margin: 0 8px;
+}
+.nav-links-strip a {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    border-radius: 4px;
+    background-color: #F0E6D8; 
+    color: var(--color-offblack);
+}
+.nav-links-strip a:hover {
+    background-color: var(--color-gold); 
+    color: var(--color-navy);
+}
+.nav-links-strip .book-cta a {
+    background-color: var(--color-gold); 
+    color: var(--color-navy);
+}
+.nav-links-strip .book-cta a:hover {
+    background-color: var(--color-navy);
+    color: var(--color-white);
+}
+
+/* HERO (Trust) - MODIFIED FOR PDF MOCKUP */
+.hero {
+    position: relative; /* For absolute positioning of video */
+    height: 70vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    overflow: hidden; /* Ensure video doesn't overflow */
+}
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+}
+.hero h1 { /* Hook Text Overlay */
+    color: var(--color-white); 
+    font-size: 2.5rem; 
+    padding: 15px 30px;
+    background-color: rgba(0, 0, 0, 0.5); 
+    border-radius: 8px;
+    position: relative; /* Bring text above video */
+    z-index: 1;
+}
+.hero .logo-box {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    position: relative; /* Bring box above video */
+    z-index: 1;
+}
+.hero .logo-box img {
+    width: 100px; /* Adjusted size for the provided logo */
+    height: auto;
+    display: block;
+    margin: 0 auto 10px auto;
+}
+
+
+/* FOOTER (Trust) */
+footer {
+    padding: 40px 0;
+    background-color: var(--color-navy); /* Solid Navy Footer */
+    color: var(--color-white);
+    text-align: center;
+}
+footer p, footer a, footer .logo { color: var(--color-white); }
+footer .social-links a { font-size: 1.5rem; margin: 0 10px; }
+footer .social-links a:hover { color: var(--color-gold); }
+    </style>
+</head>
+<body>
+
+    <!-- SCRIPT NOTE: Use JavaScript to handle smooth scrolling, sticky navigation class, and form submission via fetch/API. --><!-- --------------------------------------------------
+         SECTION 1: HEADER (ZONE OF TRUST) - PDF MOCKUP STYLE
+    -------------------------------------------------- --><header class="zone-trust">
+        <div class="container">
+            <!-- Central Logo and Socials as per PDF --><div style="margin-bottom: 10px;">
+                <a href="#home" class="logo">ROSEWOOD & STEEL</a>
+            </div>
+            <div class="social-header-links" style="margin-bottom: 15px;">
+                <!-- Social Media Icons below logo --><a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- NAVIGATION STRIP (NEW ELEMENT) --><nav class="nav-strip zone-trust">
+        <div class="container">
+            <ul class="nav-links-strip">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#media">Gallery</a></li>
+                <li><a href="#schedule">Show</a></li>
+                <li><a href="#about">About</a></li>
+                <li class="book-cta"><a href="#contact">GET QUOTE</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- --------------------------------------------------
+             SECTION 2: HERO (ZONE OF TRUST) - MOCK-UP PAGE: HOME
+        -------------------------------------------------- --><section id="home" class="hero zone-trust">
+            <!-- Hook Video Reel - Muted Autoplay --><!-- Video Note: Replace 'your-video-file.mp4' with the actual path to your video. 
+                          Ensure 'loop', 'autoplay', 'muted', and 'playsinline' for background video behavior. --><video class="hero-video" loop autoplay muted playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-drummer-playing-the-drums-on-stage-1652-small.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <div class="container">
+                <!-- Logo/Branding Overlay on Hero Image --><div class="logo-box">
+                    <!-- ACTUAL LOGO INTEGRATED HERE --><img src="https://i.ibb.co/hK2j3dF/Rosewood-Steel-Logo.png" alt="Rosewood & Steel Logo"> 
+                    <p style="color: var(--color-offblack); margin: 0; font-weight: 600;">PRECISION & CONVEYABLE RHYTHM</p>
+                </div>
+                
+                <!-- Hook Text Overlay --><h1>Witness the Unforgettable</h1>
+            </div>
+        </section>
+
+        <!-- --------------------------------------------------
+             SECTION 3: MEDIA HUB (ZONE OF ENERGY) - MOCK-UP PAGE: GALLERY
+        -------------------------------------------------- --><section id="media" class="zone-energy">
+            <div class="container">
+                <h2>MEDIA HUB: EXPERIENCE THE ENERGY</h2>
+                <div class="media-grid">
+                    <!-- Image Note: Action shot, dark background for contrast --><div class="media-card">
+                        <img src="https://placehold.co/400x200/520015/FFFBF5?text=Video+1:+Live+at+Corporate+Gala" alt="Corporate Gala Performance">
+                        <div class="overlay"><i class="fas fa-play"></i></div>
+                        <h3>Live at Corporate Gala (3M Views)</h3>
+                    </div>
+                    <!-- Image Note: Wide shot of the troupe on stage, dynamic lighting --><div class="media-card">
+                        <img src="https://placehold.co/400x200/982136/FFFBF5?text=Video+2:+Festival+Highlight+Reel" alt="Festival Highlight Reel">
+                        <div class="overlay"><i class="fas fa-play"></i></div>
+                        <h3>Festival Highlight Reel (2025)</h3>
+                    </div>
+                    <!-- Image Note: Close-up of drumsticks/hands in motion --><div class="media-card">
+                        <img src="https://placehold.co/400x200/C30030/FFFBF5?text=Video+3:+Rhythm+Study" alt="Rhythm Study">
+                        <div class="overlay"><i class="fas fa-play"></i></div>
+                        <h3>Rhythm Study: Technical Precision</h3>
+                    </div>
+                    <!-- Generic Text Note: Add 3-5 lines of descriptive text here on the quality and reach of the videos. --></div>
+                <div class="flex-center" style="margin-top: 40px;">
+                    <a href="#" class="btn btn-primary" style="margin-right: 15px;">View Full YouTube Channel</a>
+                    <a href="#" class="btn btn-secondary">Photo Gallery</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- --------------------------------------------------
+             SECTION 4: SCHEDULE (ZONE OF ENERGY) - MOCK-UP PAGE: SCHEDULE
+        -------------------------------------------------- --><section id="schedule" class="zone-energy" style="background-color: #f7f7f7;">
+            <div class="container">
+                <h2>UPCOMING PERFORMANCES & AVAILABILITY</h2>
+                <div class="grid-2">
+                    <div class="calendar-mockup">
+                        <div class="calendar-header">
+                            <button style="background:none; border:none; font-size:1.5rem; color:var(--color-burgundy); cursor:pointer;"><i class="fas fa-chevron-left"></i></button>
+                            <h3>November 2025</h3>
+                            <button style="background:none; border:none; font-size:1.5rem; color:var(--color-burgundy); cursor:pointer;"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="day-name">Mon</div>
+                            <div class="day-name">Tue</div>
+                            <div class="day-name">Wed</div>
+                            <div class="day-name">Thu</div>
+                            <div class="day-name">Fri</div>
+                            <div class="day-name">Sat</div>
+                            <div class="day-name">Sun</div>
+                            <!-- Show Day (Burgundy Accent) --><div class="calendar-day show-day">14</div> 
+                            <div class="calendar-day">15</div>
+                            <div class="calendar-day">16</div>
+                            <div class="calendar-day">17</div>
+                            <div class="calendar-day">18</div>
+                            <div class="calendar-day">19</div>
+                            <div class="calendar-day show-day">20</div> <!-- Show Day --><div class="calendar-day">21</div>
+                            <div class="calendar-day">22</div>
+                            <div class="calendar-day">23</div>
+                            <div class="calendar-day">24</div>
+                            <div class="calendar-day">25</div>
+                            <div class="calendar-day show-day">26</div> <!-- Show Day --><div class="calendar-day">27</div>
+                            <div class="calendar-day">28</div>
+                            <div class="calendar-day">29</div>
+                            <div class="calendar-day">30</div>
+                        </div>
+                    </div>
+                    <div class="show-detail-card">
+                        <h3>Event Details: Nov 26 (Public)</h3>
+                        <p><strong>Venue:</strong> Place des Arts, Montreal</p>
+                        <p><strong>Time:</strong> 7:30 PM - 9:00 PM</p>
+                        <p><strong>Status:</strong> Public Event. Tickets required.</p>
+                        <a href="#" class="btn btn-primary">Get Tickets</a>
+                        <a href="#contact" class="btn btn-secondary" style="margin-left: 10px;">Inquire About Booking</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- --------------------------------------------------
+             SECTION 5: ABOUT & TESTIMONIALS (ZONE OF TRUST) - MOCK-UP PAGE: ABOUT
+        -------------------------------------------------- --><section id="about" class="zone-trust">
+            <div class="container grid-2">
+                <div>
+                    <h2>BUILT ON TRUST. POWERED BY RHYTHM.</h2>
+                    <p>Rosewood & Steel is more than a drum troupe; we are a professional performance company. Led by Executive Director Mrs. Rose, we provide a seamless booking experience and a high-impact show that is reliable, punctual, and unforgettable. Our performance packages are tailored to corporate galas, large-scale festivals, and specialized cultural demonstrations.</p>
+                    <p style="border-left: 4px solid var(--color-gold); padding-left: 15px;">**TESTIMONIAL:** "The Cadence Collective delivered beyond expectations—true professionalism from booking to final performance. We're already planning their return." - *J. Smith, Global Events Manager*</p>
+                    <a href="#" class="btn btn-secondary">Meet Mrs. Rose & The Team</a>
+                </div>
+                <!-- Image Note: Professional group portrait of the troupe (used for press/branding) --><div>
+                    <img src="https://placehold.co/500x350/0A2342/FFFBF5?text=Image+Placeholder:+Professional+Group+Portrait" alt="Professional Troupe Portrait" style="width: 100%; border-radius: 8px;">
+                </div>
+            </div>
+        </section>
+
+        <!-- --------------------------------------------------
+             SECTION 6: CONTACT & BOOKING (ZONE OF TRUST) - MOCK-UP PAGE: CONTACT
+        -------------------------------------------------- --><section id="contact" class="zone-trust" style="background-color: #f7f7f7;">
+            <div class="container grid-2">
+                <div>
+                    <h2>INQUIRE ABOUT BOOKING</h2>
+                    <p>Ready to bring the energy to your event? Fill out the form below to inquire about our rates, availability, and tailored performance packages. We respond to all business inquiries within 24 hours.</p>
+                    <p>**GENERAL CONTACT**<br>Email: <a href="mailto:booking@rosewoodandsteel.com">booking@rosewoodandsteel.com</a><br>Phone: <a href="tel:+15145551234">(514) 555-1234</a></p>
+                    <div style="margin-top: 30px;">
+                        <h3>Newsletter Signup</h3>
+                        <input type="text" placeholder="Enter your email" style="padding: 10px; width: 60%; border: 1px solid #ddd; border-radius: 4px; margin-right: 10px;">
+                        <button class="btn btn-secondary" style="border-width: 1px;">Subscribe</button>
+                    </div>
+                </div>
+                <div>
+                    <form>
+                        <p style="margin-top: 0;">**BOOKING FORM**</p>
+                        <div style="margin-bottom: 15px;">
+                            <label for="name" style="display:block; font-weight: 600;">Your Name</label>
+                            <input type="text" id="name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label for="event_date" style="display:block; font-weight: 600;">Event Date (Approx)</label>
+                            <input type="text" id="event_date" placeholder="DD/MM/YYYY" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 25px;">
+                            <label for="details" style="display:block; font-weight: 600;">Event Details (Location, Type, Budget)</label>
+                            <textarea id="details" rows="4" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 4px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Booking Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --------------------------------------------------
+         SECTION 7: FOOTER (ZONE OF TRUST)
+    -------------------------------------------------- --><footer class="zone-trust">
+        <div class="container">
+            <div class="social-links" style="margin-bottom: 15px;">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#" style="margin-left: 25px;">[Le Devoir Mention]</a>
+                <a href="#">[Voir Culture]</a>
+            </div>
+            <p class="logo">ROSEWOOD & STEEL | Montreal, QC</p>
+            <p style="font-size: 0.8rem;">&copy; 2025. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        /* SCRIPT USAGE NOTES FOR DEVELOPER */
+        
+        // 1. SMOOTH SCROLLING: The HTML 'scroll-behavior: smooth' handles this, but a polyfill may be needed for older browsers.
+        // 2. ACTIVE NAVIGATION: Add/remove an 'active' class to nav links based on which section is currently visible in the viewport (Intersection Observer API recommended).
+        // 3. MEDIA LINKS: The media cards should link directly to the embedded YouTube video or trigger a modal window for playback (Plugin recommendation: SimpleLightbox or Magnific Popup).
+        // 4. FORM SUBMISSION: Use JavaScript's fetch() API to handle the booking form submission asynchronously to a backend service (e.g., Firebase, Formspree) to prevent page reload.
+        // 5. CALENDAR INTERACTIVITY: The calendar days should be clickable and use JavaScript to populate the adjacent 'Show Details' card dynamically based on a JSON data source of events.
+    </script>
+
+</body>
+</html>
